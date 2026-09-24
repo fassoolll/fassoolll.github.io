@@ -102,9 +102,37 @@ document.addEventListener("DOMContentLoaded", () => {
       const ok = setError(field, rules[name](field.value));
       if (!ok && !firstInvalid) firstInvalid = field;
     });
+    e.preventDefault();
     if (firstInvalid) {
-      e.preventDefault();
       firstInvalid.focus();
+      return;
     }
+
+    // Champ piège rempli : robot, on ne fait rien
+    if (form.elements.site.value) return;
+
+    // Ouvre la messagerie du visiteur avec le message prérempli
+    const nom = form.elements.nom.value.trim();
+    const email = form.elements.email.value.trim();
+    const entreprise = form.elements.entreprise.value.trim();
+    const message = form.elements.message.value.trim();
+
+    const sujet = "Portfolio : message de " + nom + (entreprise ? " (" + entreprise + ")" : "");
+    const corps =
+      message + "\n\n---\n" +
+      "Nom : " + nom + "\n" +
+      "E-mail : " + email + "\n" +
+      "Entreprise : " + (entreprise || "non précisée");
+
+    window.location.href =
+      "mailto:moustoifafazuldine@gmail.com" +
+      "?subject=" + encodeURIComponent(sujet) +
+      "&body=" + encodeURIComponent(corps);
+
+    showStatus(
+      "Votre messagerie s'est ouverte avec le message prêt à envoyer. " +
+      "Si rien ne s'ouvre, écrivez directement à moustoifafazuldine@gmail.com.",
+      true
+    );
   });
 });

@@ -336,6 +336,7 @@ a:hover { color: var(--gold-text); }
 .field-error { color: #f2b3aa; font-size: .9rem; margin: 0; }
 
 .hp { position: absolute; left: -9999px; }
+.form-note { margin: 0; font-size: .9rem; color: #b9b4cc; }
 
 .form-status {
   padding: 12px 16px; border-radius: 6px; font-weight: 500;
