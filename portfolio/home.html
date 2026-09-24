@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fazuldine Moustoifa · Administrateur systèmes et réseaux en alternance</title>
+  <meta name="description" content="Portfolio de Fazuldine Moustoifa, étudiant en Bachelor SysOps à l'EPSI Bordeaux, à la recherche d'une alternance en administration systèmes, réseaux et bases de données.">
+  <link rel="icon" href="img/logo-gemeaux.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="CSS/home.css">
+  <script src="JS/dev.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Accueil">
+        <img src="img/logo-gemeaux.svg" alt="" width="48" height="48">
+        <span class="brand-name">
+          <span class="brand-first">FAZULDINE</span>
+          <span class="brand-last">MOUSTOIFA</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="visually-hidden">Ouvrir le menu</span>
+      </button>
+
+      <nav id="menu" class="site-nav" aria-label="Navigation principale">
+        <a href="#projets">Projets</a>
+        <a href="#competences">Compétences</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#contact" class="nav-cta">Me contacter</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+
+    <!-- Accueil -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>Disponible pour une alternance dès maintenant</p>
+          <h1 class="hero-title">
+            <span class="hero-first">Fazuldine</span>
+            <span class="hero-last">Moustoifa</span>
+          </h1>
+          <p class="hero-lead">
+            Étudiant en Bachelor&nbsp;3 SysOps à l'EPSI Bordeaux, je me forme au métier
+            d'administrateur systèmes, réseaux et bases de données. Je cherche une
+            entreprise pour une alternance au rythme de deux semaines en entreprise
+            et une semaine à l'école.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Me proposer une alternance</a>
+            <a class="btn btn-ghost" href="#projets">Voir mes projets</a>
+          </div>
+        </div>
+
+        <figure class="hero-seal" aria-hidden="true">
+          <svg viewBox="0 0 100 100" class="seal-glyph">
+            <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+              <path class="draw" d="M12 12 C32 22 68 22 88 12"/>
+              <path class="draw" d="M12 90 C32 80 68 80 88 90"/>
+              <path class="draw" d="M34 46 V80"/>
+              <path class="draw" d="M66 46 V80"/>
+              <path class="draw" d="M34 56 L50 63 L66 56"/>
+            </g>
+            <circle cx="34" cy="35" r="6.5" fill="currentColor"/>
+            <circle cx="66" cy="35" r="6.5" fill="currentColor"/>
+          </svg>
+          <figcaption class="seal-caption">
+            <span>Systèmes</span>
+            <span>Réseaux</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Projets -->
+    <section class="section" id="projets" aria-labelledby="titre-projets">
+      <div class="wrap">
+        <h2 class="section-title" id="titre-projets">Projets</h2>
+        <p class="section-intro">Ce que j'ai construit en cours, en stage et en équipe.</p>
+
+        <article class="project">
+          <div class="project-meta">
+            <h3>Centre de sécurité IoT</h3>
+            <p>Workshop EPSI, 2026<br>Équipe de quatre</p>
+          </div>
+          <div class="project-body">
+            <p>
+              Un centre de supervision pour objets connectés : des capteurs sur
+              Raspberry&nbsp;Pi envoient leurs données via MQTT chiffré, un système
+              de détection d'intrusion en Python repère les comportements anormaux
+              et isole automatiquement l'appareil suspect, et un tableau de bord
+              Flask affiche les alertes.
+            </p>
+            <p class="project-role">Ma part : la mise en place du matériel IoT, de l'infrastructure et de la communication réseau.</p>
+            <ul class="tags" aria-label="Technologies">
+              <li>Raspberry Pi</li><li>MQTT / Mosquitto</li><li>Python</li><li>Flask</li><li>Docker Compose</li><li>GitHub Actions</li>
+            </ul>
+            <a class="project-link" href="https://github.com/LefevreGregoire/workshop-b3-iot" target="_blank" rel="noopener">Voir le dépôt GitHub</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-meta">
+            <h3>« Question pour un champion »</h3>
+            <p>Projet de fin de BTS, 2025<br>Équipe de quatre</p>
+          </div>
+          <div class="project-body">
+            <p>
+              Remplacement des pupitres électroniques d'un jeu de quiz : une
+              application arbitre en C++/Qt sur Raspberry&nbsp;Pi et des applications
+              joueurs Android, reliées en Wi-Fi par un broker MQTT.
+            </p>
+            <p class="project-role">Ma part : la base de données SQLite des questions et le formulaire de gestion en C++/Qt (ajout, suppression, recherche, requêtes préparées).</p>
+            <ul class="tags" aria-label="Technologies">
+              <li>C++ / Qt</li><li>SQLite</li><li>MQTT</li><li>Android</li><li>UML</li><li>GitLab</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-meta">
+            <h3>Stage chez SPARWAN</h3>
+            <p>La Roche-sur-Yon, 2024<br>6 semaines</p>
+          </div>
+          <div class="project-body">
+            <p>
+              Installation de passerelles et capteurs IoT Milesight, création de
+              tableaux de bord Node-RED, documentation de l'infrastructure réseau,
+              découverte de Proxmox et Zabbix, assemblage et test de mini-PC, et
+              support technique client. Côté web : intégration sur une boutique
+              Shopify et connexion de son API à l'ERP de l'entreprise.
+            </p>
+            <ul class="tags" aria-label="Technologies">
+              <li>Milesight</li><li>Node-RED</li><li>Proxmox</li><li>Zabbix</li><li>Shopify</li><li>API</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-meta">
+            <h3>Site jvzen.fr</h3>
+            <p>Site vitrine<br>WordPress</p>
+          </div>
+          <div class="project-body">
+            <p>
+              Site vitrine d'un cabinet de réflexologie à La Roche-sur-Yon,
+              réalisé avec WordPress.
+            </p>
+            <ul class="tags" aria-label="Technologies">
+              <li>WordPress</li><li>HTML</li><li>CSS</li>
+            </ul>
+            <a class="project-link" href="https://jvzen.fr" target="_blank" rel="noopener">Visiter le site</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Compétences -->
+    <section class="section section-paper" id="competences" aria-labelledby="titre-competences">
+      <div class="wrap">
+        <h2 class="section-title" id="titre-competences">Compétences</h2>
+        <div class="skills">
+          <div class="skill-group">
+            <h3>Systèmes</h3>
+            <p>Windows et Linux, virtualisation Proxmox, supervision Zabbix, Docker.</p>
+          </div>
+          <div class="skill-group">
+            <h3>Réseaux</h3>
+            <p>TCP/IP, adressage IP, VLAN, configuration d'équipements réseau, MQTT.</p>
+          </div>
+          <div class="skill-group">
+            <h3>Bases de données</h3>
+            <p>SQL, SQLite, requêtes préparées.</p>
+          </div>
+          <div class="skill-group">
+            <h3>Développement</h3>
+            <p>Python, C++/Qt, Java, HTML, CSS, PHP, WordPress.</p>
+          </div>
+          <div class="skill-group">
+            <h3>IoT</h3>
+            <p>Raspberry Pi, capteurs et passerelles Milesight, Node-RED.</p>
+          </div>
+          <div class="skill-group">
+            <h3>Méthode</h3>
+            <p>Git, GitLab, GitHub, UML, diagramme de Gantt, travail en équipe.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parcours -->
+    <section class="section" id="parcours" aria-labelledby="titre-parcours">
+      <div class="wrap">
+        <h2 class="section-title" id="titre-parcours">Parcours</h2>
+        <ol class="timeline">
+          <li>
+            <span class="timeline-date">2026 – 2027</span>
+            <div>
+              <h3>Bachelor 3 SysOps, EPSI Bordeaux</h3>
+              <p>Administrateur systèmes, réseaux et bases de données (Bac+3, RNCP 41996), en alternance.</p>
+            </div>
+          </li>
+          <li>
+            <span class="timeline-date">2023 – 2025</span>
+            <div>
+              <h3>BTS CIEL, option Informatique et Réseaux</h3>
+              <p>La Roche-sur-Yon. Stage de 6 semaines chez SPARWAN en 2024.</p>
+            </div>
+          </li>
+          <li>
+            <span class="timeline-date">2021 – 2023</span>
+            <div>
+              <h3>Baccalauréat STI2D, spécialité SIN</h3>
+              <p>Lycée Jean de Lattre de Tassigny, La Roche-sur-Yon.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="languages">Français courant · anglais intermédiaire</p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact" aria-labelledby="titre-contact">
+      <div class="wrap contact-grid">
+        <div class="contact-text">
+          <h2 class="section-title" id="titre-contact">Travaillons ensemble</h2>
+          <p>
+            Vous cherchez un alternant en administration systèmes et réseaux ?
+            Écrivez-moi, je réponds rapidement.
+          </p>
+          <ul class="contact-list">
+            <li><a href="mailto:moustoifafazuldine@gmail.com">moustoifafazuldine@gmail.com</a></li>
+            <li><a href="https://github.com/fassoolll" target="_blank" rel="noopener">github.com/fassoolll</a></li>
+          </ul>
+        </div>
+
+        <form class="contact-form" action="PHP/contact.php" method="post" novalidate>
+          <div class="form-status" role="status" aria-live="polite" hidden></div>
+
+          <div class="field">
+            <label for="nom">Nom</label>
+            <input id="nom" name="nom" type="text" autocomplete="name" required maxlength="100">
+          </div>
+          <div class="field">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="150">
+          </div>
+          <div class="field">
+            <label for="entreprise">Entreprise <span class="optional">(facultatif)</span></label>
+            <input id="entreprise" name="entreprise" type="text" autocomplete="organization" maxlength="150">
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required maxlength="3000"></textarea>
+          </div>
+
+          <!-- Champ piège anti-spam : doit rester vide -->
+          <div class="hp" aria-hidden="true">
+            <label for="site">Ne pas remplir</label>
+            <input id="site" name="site" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button class="btn btn-gold" type="submit">Envoyer le message</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <img src="img/logo-gemeaux.svg" alt="" width="32" height="32">
+      <p>© <span id="annee">2026</span> Fazuldine Moustoifa</p>
+    </div>
+  </footer>
+
+</body>
+</html>
