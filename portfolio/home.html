@@ -102,10 +102,32 @@
               et isole automatiquement l'appareil suspect, et un tableau de bord
               Flask affiche les alertes.
             </p>
-            <p class="project-role">Ma part : la mise en place du matériel IoT, de l'infrastructure et de la communication réseau.</p>
             <ul class="tags" aria-label="Technologies">
               <li>Raspberry Pi</li><li>MQTT / Mosquitto</li><li>Python</li><li>Flask</li><li>Docker Compose</li><li>GitHub Actions</li>
             </ul>
+            <details class="code-extrait">
+              <summary>Voir un extrait du code</summary>
+              <pre><code># Côté capteur : chaque message est chiffré (AES-128 Fernet) et horodaté
+def encrypt_message(device: str, data: dict) -&gt; str:
+    payload = {"device": device,
+               "timestamp": datetime.now().isoformat(),
+               "data": data}
+    return fernet.encrypt(json.dumps(payload).encode()).decode()
+
+def publish_alert(alert: dict):
+    token = encrypt_message(DEVICE_NAME, alert)
+    publish.single(TOPIC, payload=token, hostname=BROKER_IP,
+                   qos=1, auth={"username": MQTT_USER,
+                                "password": os.environ["MQTT_PASSWORD"]})
+
+# Côté serveur : un message falsifié ou de plus de 300 s est rejeté (anti-rejeu)
+def decrypt_message(token: str, max_age: int = 300) -&gt; dict | None:
+    try:
+        return json.loads(fernet.decrypt(token.encode(), ttl=max_age))
+    except InvalidToken:
+        logger.error("Message rejeté : invalide, modifié ou expiré.")
+        return None</code></pre>
+            </details>
             <a class="project-link" href="https://github.com/LefevreGregoire/workshop-b3-iot" target="_blank" rel="noopener">Voir le dépôt GitHub</a>
           </div>
         </article>
@@ -121,7 +143,6 @@
               application arbitre en C++/Qt sur Raspberry&nbsp;Pi et des applications
               joueurs Android, reliées en Wi-Fi par un broker MQTT.
             </p>
-            <p class="project-role">Ma part : la base de données SQLite des questions et le formulaire de gestion en C++/Qt (ajout, suppression, recherche, requêtes préparées).</p>
             <ul class="tags" aria-label="Technologies">
               <li>C++ / Qt</li><li>SQLite</li><li>MQTT</li><li>Android</li><li>UML</li><li>GitLab</li>
             </ul>
@@ -163,6 +184,13 @@
             <a class="project-link" href="https://jvzen.fr" target="_blank" rel="noopener">Visiter le site</a>
           </div>
         </article>
+
+
+
+
+
+
+        
       </div>
     </section>
 
@@ -242,6 +270,7 @@
           <ul class="contact-list">
             <li><a href="mailto:moustoifafazuldine@gmail.com">moustoifafazuldine@gmail.com</a></li>
             <li><a href="https://github.com/fassoolll" target="_blank" rel="noopener">github.com/fassoolll</a></li>
+            <li><a href="https://www.linkedin.com/in/fazuldine-moustoifa-6a31852b7" target="_blank" rel="noopener">LinkedIn Fazuldine Moustoifa</a></li>
           </ul>
         </div>
 

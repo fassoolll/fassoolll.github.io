@@ -261,6 +261,20 @@ a:hover { color: var(--gold-text); }
   font-weight: 600;
 }
 
+/* Extrait de code dans une carte projet */
+.code-extrait { margin-top: 18px; }
+.code-extrait summary {
+  cursor: pointer; font-weight: 600; color: var(--gold-text);
+}
+.code-extrait pre {
+  margin: 12px 0 0; padding: 16px 18px;
+  background: var(--navy-deep); color: var(--cream);
+  border-left: 3px solid var(--gold); border-radius: var(--radius-seal);
+  font-family: ui-monospace, Consolas, "Courier New", monospace;
+  font-size: .8rem; line-height: 1.55;
+  overflow-x: auto; white-space: pre;
+}
+
 /* Compétences */
 .skills {
   display: grid;
