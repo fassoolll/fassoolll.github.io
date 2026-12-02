@@ -91,6 +91,45 @@
 
         <article class="project">
           <div class="project-meta">
+            <h3>CheatOps</h3>
+            <p>EPSI Bordeaux, 2026<br>Intégration continue, équipe de trois</p>
+          </div>
+          <div class="project-body">
+            <p>
+              Un site communautaire d'aide-mémoires de commandes pour admins
+              système et réseau (Linux, PowerShell, Docker, PostgreSQL). Chaque
+              fiche est un fichier YAML proposé par pull request : la CI valide
+              le format, repère les doublons et refuse les commandes dangereuses
+              sans avertissement, puis régénère le site statique et le publie sur
+              GitHub Pages. J'ai refait l'apparence du site (logo, mode clair et
+              sombre) et ajouté un formulaire pour proposer une commande
+              directement depuis le site.
+            </p>
+            <ul class="tags" aria-label="Technologies">
+              <li>GitHub Actions</li><li>CI/CD</li><li>MkDocs Material</li><li>Python</li><li>YAML / JSON Schema</li><li>JavaScript</li><li>GitHub Pages</li>
+            </ul>
+            <details class="code-extrait">
+              <summary>Voir un extrait du code</summary>
+              <pre><code># Lancé par la CI sur chaque pull request :
+# une commande dangereuse doit être signalée et porter un avertissement
+commande = str(fiche.get("commande", ""))
+for motif in MOTIFS:  # rm -rf /, mkfs, dd of=/dev/sda, DROP DATABASE...
+    if re.search(motif["regex"], commande, re.IGNORECASE):
+        if fiche.get("risque") != "destructif" or not fiche.get("avertissement"):
+            erreurs.append(erreur(
+                fichier,
+                f"commande dangereuse détectée ({motif['nom']}) : "
+                "ajouter 'risque: destructif' et un champ 'avertissement'",
+            ))
+        break</code></pre>
+            </details>
+            <a class="project-link" href="https://enzopao-epsi.github.io/TRDE512-Integration-continue-atelier-1/" target="_blank" rel="noopener">Visiter le site</a>
+            <a class="project-link" href="https://github.com/enzopao-epsi/TRDE512-Integration-continue-atelier-1" target="_blank" rel="noopener">Voir le dépôt GitHub</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-meta">
             <h3>TP PostgreSQL — Nova Services</h3>
             <p>EPSI Bordeaux, 2026<br>Administration de bases de données</p>
           </div>

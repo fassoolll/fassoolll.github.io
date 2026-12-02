@@ -260,6 +260,7 @@ a:hover { color: var(--gold-text); }
   display: inline-block; margin-top: 18px;
   font-weight: 600;
 }
+.project-link + .project-link { margin-left: 24px; }
 
 /* Liste des mini-projets */
 .mini-projets { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-width: 38em; }
