@@ -261,6 +261,11 @@ a:hover { color: var(--gold-text); }
   font-weight: 600;
 }
 
+/* Liste des mini-projets */
+.mini-projets { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-width: 38em; }
+.mini-projets a { font-weight: 600; }
+.mini-projets span { display: block; color: var(--muted); font-size: .95rem; }
+
 /* Extrait de code dans une carte projet */
 .code-extrait { margin-top: 18px; }
 .code-extrait summary {

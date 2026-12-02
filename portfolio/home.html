@@ -87,7 +87,77 @@
     <section class="section" id="projets" aria-labelledby="titre-projets">
       <div class="wrap">
         <h2 class="section-title" id="titre-projets">Projets</h2>
-        <p class="section-intro">Ce que j'ai construit en cours, en stage et en équipe.</p>
+        <p class="section-intro">Ce que j'ai construit en cours, en stage, en équipe et sur mon temps libre, du plus récent au plus ancien.</p>
+
+        <article class="project">
+          <div class="project-meta">
+            <h3>TP PostgreSQL — Nova Services</h3>
+            <p>EPSI Bordeaux, 2026<br>Administration de bases de données</p>
+          </div>
+          <div class="project-body">
+            <p>
+              Administration de la base PostgreSQL d'une entreprise fictive
+              (clients, produits, commandes) : déploiement de PostgreSQL&nbsp;17 et
+              pgAdmin avec Docker Compose, modélisation avec contraintes
+              d'intégrité et transactions, gestion des accès par rôles (RBAC,
+              droits par colonne), puis stratégie de sauvegarde et de reprise
+              (pg_dump, pg_restore, empreinte SHA-256, RPO / RTO).
+            </p>
+            <ul class="tags" aria-label="Technologies">
+              <li>PostgreSQL 17</li><li>pgAdmin 4</li><li>Docker Compose</li><li>SQL</li><li>RBAC</li><li>pg_dump / pg_restore</li>
+            </ul>
+            <details class="code-extrait">
+              <summary>Voir un extrait du code</summary>
+              <pre><code>-- Groupes sans connexion, comptes avec connexion
+CREATE ROLE nova_lecture NOLOGIN;
+CREATE ROLE nova_application NOLOGIN;
+GRANT nova_lecture     TO alice_analyste;
+GRANT nova_application TO nova_app;
+
+-- On retire d'abord les droits implicites de PUBLIC
+REVOKE ALL PRIVILEGES ON DATABASE nova_services FROM PUBLIC;
+REVOKE ALL PRIVILEGES ON SCHEMA ventes FROM PUBLIC;
+
+-- L'application ne peut modifier que certaines colonnes
+GRANT UPDATE (stock)  ON TABLE ventes.produits  TO nova_application;
+GRANT UPDATE (statut) ON TABLE ventes.commandes TO nova_application;</code></pre>
+            </details>
+            <a class="project-link" href="https://github.com/fassoolll/tp-postgresql-nova-services" target="_blank" rel="noopener">Voir le dépôt GitHub</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-meta">
+            <h3>« Ce Soir On Regarde »</h3>
+            <p>Projet personnel, 2026<br>Application web Python</p>
+          </div>
+          <div class="project-body">
+            <p>
+              Une application web qui tire au sort un film ou une série à
+              regarder dans mes listes, par genre. Le titre tiré est marqué comme
+              vu et sort du tirage. Les affiches, résumés, acteurs, plateformes
+              et bandes-annonces viennent de l'API TMDB, avec recherche et
+              autocomplétion.
+            </p>
+            <ul class="tags" aria-label="Technologies">
+              <li>Python</li><li>Flask</li><li>SQLAlchemy</li><li>SQLite / PostgreSQL</li><li>API REST TMDB</li><li>HTML / CSS</li>
+            </ul>
+            <details class="code-extrait">
+              <summary>Voir un extrait du code</summary>
+              <pre><code>@app.route("/tirage/&lt;type_&gt;")
+def tirage(type_):
+    """Choisit un titre non vu au hasard (dans un genre ou partout)."""
+    genre = request.args.get("genre")
+    requete = Titre.query.filter_by(type=type_, vu=False)
+    if genre:
+        requete = requete.filter_by(genre=genre)
+    # La base mélange les lignes (ORDER BY RANDOM()) et on prend la première
+    titre = requete.order_by(db.func.random()).first()
+    return render_template("tirage.html", titre=titre, type_=type_, genre=genre)</code></pre>
+            </details>
+            <a class="project-link" href="https://github.com/fassoolll/mini_projet_python" target="_blank" rel="noopener">Voir le dépôt GitHub</a>
+          </div>
+        </article>
 
         <article class="project">
           <div class="project-meta">
@@ -134,6 +204,23 @@ def decrypt_message(token: str, max_age: int = 300) -&gt; dict | None:
 
         <article class="project">
           <div class="project-meta">
+            <h3>Site jvzen.fr</h3>
+            <p>Site vitrine<br>WordPress</p>
+          </div>
+          <div class="project-body">
+            <p>
+              Site vitrine d'un cabinet de réflexologie à La Roche-sur-Yon,
+              réalisé avec WordPress.
+            </p>
+            <ul class="tags" aria-label="Technologies">
+              <li>WordPress</li><li>HTML</li><li>CSS</li>
+            </ul>
+            <a class="project-link" href="https://jvzen.fr" target="_blank" rel="noopener">Visiter le site</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-meta">
             <h3>« Question pour un champion »</h3>
             <p>Projet de fin de BTS, 2025<br>Équipe de quatre</p>
           </div>
@@ -145,6 +232,37 @@ def decrypt_message(token: str, max_age: int = 300) -&gt; dict | None:
             </p>
             <ul class="tags" aria-label="Technologies">
               <li>C++ / Qt</li><li>SQLite</li><li>MQTT</li><li>Android</li><li>UML</li><li>GitLab</li>
+            </ul>
+            <a class="project-link" href="https://github.com/fassoolll/questionpourunchampion" target="_blank" rel="noopener">Voir le dépôt GitHub</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-meta">
+            <h3>Mini-projets de BTS</h3>
+            <p>BTS CIEL IR, 2024<br>Travaux pratiques</p>
+          </div>
+          <div class="project-body">
+            <ul class="mini-projets">
+              <li>
+                <a href="https://github.com/fassoolll/QT6" target="_blank" rel="noopener">Bus CAN avec Qt&nbsp;6</a>
+                <span>Pilotage d'un adaptateur USBtin et lecture des trames CAN d'une maquette domotique.</span>
+              </li>
+              <li>
+                <a href="https://github.com/fassoolll/parking" target="_blank" rel="noopener">Parking</a>
+                <span>Interface C++/Qt de gestion d'une barrière de parking.</span>
+              </li>
+              <li>
+                <a href="https://github.com/fassoolll/morpion" target="_blank" rel="noopener">Morpion</a>
+                <span>Jeu en Java orienté objet, en console et avec interface graphique.</span>
+              </li>
+              <li>
+                <a href="https://github.com/fassoolll/bdd" target="_blank" rel="noopener">Base de données JSON</a>
+                <span>Modélisation d'une base années, classes et élèves au format JSON.</span>
+              </li>
+            </ul>
+            <ul class="tags" aria-label="Technologies">
+              <li>C++ / Qt 6</li><li>Bus CAN</li><li>Liaison série</li><li>Java</li><li>JSON</li>
             </ul>
           </div>
         </article>
@@ -167,30 +285,6 @@ def decrypt_message(token: str, max_age: int = 300) -&gt; dict | None:
             </ul>
           </div>
         </article>
-
-        <article class="project">
-          <div class="project-meta">
-            <h3>Site jvzen.fr</h3>
-            <p>Site vitrine<br>WordPress</p>
-          </div>
-          <div class="project-body">
-            <p>
-              Site vitrine d'un cabinet de réflexologie à La Roche-sur-Yon,
-              réalisé avec WordPress.
-            </p>
-            <ul class="tags" aria-label="Technologies">
-              <li>WordPress</li><li>HTML</li><li>CSS</li>
-            </ul>
-            <a class="project-link" href="https://jvzen.fr" target="_blank" rel="noopener">Visiter le site</a>
-          </div>
-        </article>
-
-
-
-
-
-
-        
       </div>
     </section>
 
@@ -209,11 +303,11 @@ def decrypt_message(token: str, max_age: int = 300) -&gt; dict | None:
           </div>
           <div class="skill-group">
             <h3>Bases de données</h3>
-            <p>SQL, SQLite, requêtes préparées.</p>
+            <p>SQL, PostgreSQL, pgAdmin, SQLite, rôles et permissions, sauvegarde et restauration.</p>
           </div>
           <div class="skill-group">
             <h3>Développement</h3>
-            <p>Python, C++/Qt, Java, HTML, CSS, PHP, WordPress.</p>
+            <p>Python (Flask, SQLAlchemy), API REST, C++/Qt, Java, Kotlin, HTML, CSS, PHP, WordPress.</p>
           </div>
           <div class="skill-group">
             <h3>IoT</h3>
