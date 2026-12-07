@@ -200,6 +200,13 @@ def tirage(type_):
     titre = requete.order_by(db.func.random()).first()
     return render_template("tirage.html", titre=titre, type_=type_, genre=genre)</code></pre>
             </details>
+            <p class="warning" role="note">
+              <strong>⚠ Attention :</strong> le site est hébergé sur l'offre
+              gratuite de Render, qui met le serveur en veille après une période
+              d'inactivité. Au premier accès, il faut patienter environ
+              <strong>1 minute</strong> le temps que le serveur redémarre, puis
+              le site s'affiche normalement.
+            </p>
             <a class="project-link" href="https://ce-soir-on-regarde.onrender.com" target="_blank" rel="noopener">Visiter le site</a>
             <a class="project-link" href="https://github.com/fassoolll/mini_projet_python" target="_blank" rel="noopener">Voir le dépôt GitHub</a>
           </div>
