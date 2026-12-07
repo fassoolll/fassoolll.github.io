@@ -95,14 +95,17 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  form.addEventListener("submit", (e) => {
+  const WEB3FORMS_KEY = "d590701a-955c-4464-87e8-7664ef48448c";
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
     let firstInvalid = null;
     Object.keys(rules).forEach((name) => {
       const field = form.elements[name];
       const ok = setError(field, rules[name](field.value));
       if (!ok && !firstInvalid) firstInvalid = field;
     });
-    e.preventDefault();
     if (firstInvalid) {
       firstInvalid.focus();
       return;
@@ -111,28 +114,44 @@ document.addEventListener("DOMContentLoaded", () => {
     // Champ piège rempli : robot, on ne fait rien
     if (form.elements.site.value) return;
 
-    // Ouvre la messagerie du visiteur avec le message prérempli
     const nom = form.elements.nom.value.trim();
     const email = form.elements.email.value.trim();
     const entreprise = form.elements.entreprise.value.trim();
     const message = form.elements.message.value.trim();
 
-    const sujet = "Portfolio : message de " + nom + (entreprise ? " (" + entreprise + ")" : "");
-    const corps =
-      message + "\n\n---\n" +
-      "Nom : " + nom + "\n" +
-      "E-mail : " + email + "\n" +
-      "Entreprise : " + (entreprise || "non précisée");
+    // Envoi via Web3Forms : le message arrive directement dans ma boîte mail
+    const data = {
+      access_key: WEB3FORMS_KEY,
+      subject: "Portfolio : message de " + nom + (entreprise ? " (" + entreprise + ")" : ""),
+      from_name: "Portfolio fassoolll",
+      name: nom,
+      email: email,
+      entreprise: entreprise || "non précisée",
+      message: message,
+    };
 
-    window.location.href =
-      "mailto:moustoifafazuldine@gmail.com" +
-      "?subject=" + encodeURIComponent(sujet) +
-      "&body=" + encodeURIComponent(corps);
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = "Envoi en cours…";
+    submitBtn.disabled = true;
 
-    showStatus(
-      "Votre messagerie s'est ouverte avec le message prêt à envoyer. " +
-      "Si rien ne s'ouvre, écrivez directement à moustoifafazuldine@gmail.com.",
-      true
-    );
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data),
+      });
+      const json = await response.json();
+      if (response.ok && json.success) {
+        showStatus(...messages.ok);
+        form.reset();
+      } else {
+        showStatus(...messages.erreur);
+      }
+    } catch (err) {
+      showStatus(...messages.erreur);
+    } finally {
+      submitBtn.textContent = originalText;
+      submitBtn.disabled = false;
+    }
   });
 });
