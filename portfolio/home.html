@@ -91,6 +91,99 @@
 
         <article class="project">
           <div class="project-meta">
+            <h3>Agent SysOps IA</h3>
+            <p>Projet personnel, 2026<br>Sécurité et IA</p>
+          </div>
+          <div class="project-body">
+            <p>
+              Un agent qui lit les alertes d'un IDS (le format de l'IDS Python de
+              mon workshop IoT), les regroupe en incidents par adresse IP, puis
+              les fait analyser par Claude dans le rôle d'un analyste SOC :
+              type d'attaque, gravité justifiée, jusqu'à trois commandes de
+              remédiation avec leurs risques, et un rapport Markdown par
+              incident.
+            </p>
+            <p>
+              L'agent propose mais n'exécute jamais rien : c'est l'administrateur
+              qui valide. La clé API reste hors du code et de l'image Docker, le
+              conteneur tourne sans droits root, et chaque pull request passe
+              par les tests pytest, la construction de l'image Docker et une
+              revue de code par Claude.
+            </p>
+            <ul class="tags" aria-label="Technologies">
+              <li>Python</li><li>API Claude</li><li>Docker / Compose</li><li>pytest</li><li>GitHub Actions</li><li>iptables</li><li>JSON</li>
+            </ul>
+            <details class="code-extrait">
+              <summary>Voir un extrait du code</summary>
+              <pre><code># Le prompt fixe le rôle, les limites et le format de sortie
+PROMPT_SYSTEME = """Tu es un analyste SOC pour un réseau IoT de Raspberry Pi.
+Ta mission : analyser l'incident et PROPOSER une remédiation.
+Tu n'exécutes jamais rien : un administrateur humain validera chaque commande.
+Réponds UNIQUEMENT avec un objet JSON valide [...]"""
+
+def analyser(incident, client=None):
+    """Envoie l'incident à Claude et renvoie son analyse (un dictionnaire)."""
+    client = client or anthropic.Anthropic()  # clé lue dans ANTHROPIC_API_KEY
+    reponse = client.messages.create(
+        model=MODELE, max_tokens=1500, system=PROMPT_SYSTEME,
+        messages=[{"role": "user", "content": construire_message(incident)}],
+    )
+    texte = "".join(b.text for b in reponse.content if b.type == "text")
+    return lire_json(texte)</code></pre>
+            </details>
+            <a class="project-link" href="https://github.com/fassoolll/sysops-ai-agent/blob/main/docs/exemple-rapport.md" target="_blank" rel="noopener">Voir un rapport généré</a>
+            <a class="project-link" href="https://github.com/fassoolll/sysops-ai-agent" target="_blank" rel="noopener">Voir le dépôt GitHub</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-meta">
+            <h3>Revue de code par IA en CI</h3>
+            <p>Projet personnel, 2026<br>CI/CD et IA</p>
+          </div>
+          <div class="project-body">
+            <p>
+              Chaque pull request de mon application « Ce Soir On Regarde » est
+              relue automatiquement par Claude dans GitHub Actions : bugs,
+              sécurité et lisibilité, avec des commentaires sur les lignes
+              concernées et une correction proposée. Testé avec des bugs
+              volontaires : Claude a détecté une injection SQL et deux plantages
+              (IndexError, ZeroDivisionError).
+            </p>
+            <p>
+              Droits limités au minimum : Claude peut lire le diff et commenter,
+              mais pas modifier ni fusionner. Les outils autorisés sont en liste
+              blanche et le jeton est stocké dans les secrets GitHub.
+            </p>
+            <ul class="tags" aria-label="Technologies">
+              <li>GitHub Actions</li><li>Claude Code Action</li><li>CI/CD</li><li>Revue de code</li><li>Moindre privilège</li>
+            </ul>
+            <details class="code-extrait">
+              <summary>Voir un extrait du code</summary>
+              <pre><code># .github/workflows/claude-review.yml
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+jobs:
+  claude-review:
+    permissions:          # droits minimum : lire le code, commenter la PR
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          claude_args: |
+            --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr diff:*)"</code></pre>
+            </details>
+            <a class="project-link" href="https://github.com/fassoolll/mini_projet_python#revue-de-code-automatique-par-ia" target="_blank" rel="noopener">Voir les résultats</a>
+            <a class="project-link" href="https://github.com/fassoolll/mini_projet_python/blob/main/.github/workflows/claude-review.yml" target="_blank" rel="noopener">Voir le workflow</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-meta">
             <h3>CheatOps</h3>
             <p>EPSI Bordeaux, 2026<br>Intégration continue, équipe de trois</p>
           </div>
@@ -360,7 +453,7 @@ def decrypt_message(token: str, max_age: int = 300) -&gt; dict | None:
           </div>
           <div class="skill-group">
             <h3>Développement</h3>
-            <p>Python (Flask, SQLAlchemy), API REST, C++/Qt, Java, Kotlin, HTML, CSS, PHP, WordPress.</p>
+            <p>Python (Flask, SQLAlchemy), API REST, IA (API Claude, agents, revue de code automatisée), C++/Qt, Java, Kotlin, HTML, CSS, PHP, WordPress.</p>
           </div>
           <div class="skill-group">
             <h3>IoT</h3>
@@ -368,7 +461,7 @@ def decrypt_message(token: str, max_age: int = 300) -&gt; dict | None:
           </div>
           <div class="skill-group">
             <h3>Méthode</h3>
-            <p>Git, GitLab, GitHub, UML, diagramme de Gantt, travail en équipe.</p>
+            <p>Git, GitLab, GitHub, GitHub Actions (CI/CD), UML, diagramme de Gantt, travail en équipe.</p>
           </div>
         </div>
       </div>
