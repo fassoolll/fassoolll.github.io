@@ -91,6 +91,52 @@
 
         <article class="project">
           <div class="project-meta">
+            <h3>Automatisation des réservations</h3>
+            <p>Projet personnel, 2026<br>Automatisation et no-code</p>
+          </div>
+          <div class="project-body">
+            <p>
+              Inspiré d'un besoin réel de conciergerie : à chaque nouvelle
+              réservation, un script génère la confirmation de séjour en PDF à
+              partir d'un modèle, la range dans un dossier client sur Google
+              Drive, l'envoie au voyageur par e-mail et planifie la tâche de
+              ménage le jour du départ.
+            </p>
+            <p>
+              Un formulaire Google simule les réservations du logiciel de
+              gestion : aucune connexion à un outil réel, toutes les données
+              sont fictives. Le traitement se déclenche seul à chaque envoi du
+              formulaire, sans intervention manuelle.
+            </p>
+            <ul class="tags" aria-label="Technologies">
+              <li>Google Apps Script</li><li>JavaScript</li><li>Google Forms</li><li>Google Sheets</li><li>Google Docs</li><li>Google Drive</li><li>Gmail</li>
+            </ul>
+            <details class="code-extrait">
+              <summary>Voir un extrait du code</summary>
+              <pre><code>// Déclenché automatiquement à chaque envoi du formulaire
+function traiterReservation(e) {
+  const lire = (question) =&gt; e.namedValues[question][0].trim();
+  const nom = lire('Nom');
+  const logement = lire('Logement');
+
+  // Dossier du client, puis copie du modèle remplie avec ses informations
+  const dossier = DriveApp.getFolderById(DOSSIER_ID)
+    .createFolder(nom + ' - ' + logement);
+  const copie = DriveApp.getFileById(MODELE_ID).makeCopy('temp', dossier);
+  const corps = DocumentApp.openById(copie.getId()).getBody();
+  corps.replaceText('{{NOM}}', nom);
+  // [...] logement et dates, puis export en PDF, envoi par e-mail
+
+  // Tâche de ménage ajoutée au planning le jour du départ
+  SpreadsheetApp.getActive().getSheetByName('Tâches')
+    .appendRow([lire('Départ'), logement, 'Ménage', 'À faire']);
+}</code></pre>
+            </details>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-meta">
             <h3>Agent SysOps IA</h3>
             <p>Projet personnel, 2026<br>Sécurité et IA</p>
           </div>
