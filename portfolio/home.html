@@ -87,7 +87,54 @@
     <section class="section" id="projets" aria-labelledby="titre-projets">
       <div class="wrap">
         <h2 class="section-title" id="titre-projets">Projets</h2>
-        <p class="section-intro">Ce que j'ai construit en cours, en stage, en équipe et sur mon temps libre, du plus récent au plus ancien.</p>
+        <p class="section-intro">Ce que j'ai construit en cours, en stage, en équipe et sur mon temps libre, du plus récent au plus ancien. Les projets marqués « En cours » ne sont pas encore terminés.</p>
+
+        <article class="project">
+          <div class="project-meta">
+            <span class="badge-encours">En cours</span>
+            <h3>Homelab avec IA personnelle</h3>
+            <p>Projet personnel, 2026<br>Infrastructure et IA</p>
+          </div>
+          <div class="project-body">
+            <p>
+              Un laboratoire à la maison réparti sur deux machines : mon PC
+              portable et mon PC fixe. J'y héberge une IA personnelle que je
+              programme moi-même.
+            </p>
+            <p>
+              Je prépare d'abord la configuration du PC fixe dans une machine
+              virtuelle sur le portable, pour la tester sans risque, puis je la
+              transférerai sur le PC fixe.
+            </p>
+            <ul class="tags" aria-label="Technologies">
+              <li>Homelab</li><li>Virtualisation</li><li>IA</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="project">
+          <div class="project-meta">
+            <span class="badge-encours">En cours</span>
+            <h3>Labo de virtualisation</h3>
+            <p>EPSI Bordeaux, 2026<br>Atelier virtualisation</p>
+          </div>
+          <div class="project-body">
+            <p>
+              Prise en main des quatre grands hyperviseurs du marché : VMware
+              ESXi, XenServer, Hyper-V et Proxmox VE. Pour chacun :
+              installation, création de machines virtuelles, mise en cluster,
+              migration de VM d'un hôte à l'autre, haute disponibilité (HA) et
+              sauvegarde.
+            </p>
+            <p>
+              Le labo est monté dans Proxmox, ce qui me permet de comparer les
+              solutions dans les mêmes conditions.
+            </p>
+            <ul class="tags" aria-label="Technologies">
+              <li>Proxmox VE</li><li>VMware ESXi</li><li>XenServer</li><li>Hyper-V</li><li>Cluster</li><li>Haute disponibilité</li><li>Sauvegarde</li>
+            </ul>
+          </div>
+        </article>
 
         <article class="project">
           <div class="project-meta">
@@ -487,7 +534,7 @@ def decrypt_message(token: str, max_age: int = 300) -&gt; dict | None:
         <div class="skills">
           <div class="skill-group">
             <h3>Systèmes</h3>
-            <p>Windows et Linux, virtualisation Proxmox, supervision Zabbix, Docker.</p>
+            <p>Windows et Linux, virtualisation (Proxmox, VMware ESXi, XenServer, Hyper-V), supervision Zabbix, Docker.</p>
           </div>
           <div class="skill-group">
             <h3>Réseaux</h3>
